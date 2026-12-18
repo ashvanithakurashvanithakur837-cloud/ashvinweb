@@ -1,1 +1,179 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashvinweb - Your Friendly Space</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#10172e,#34205c);
+ color:white;
+ min-height:100vh;
+}
+header{
+ text-align:center;
+ padding:28px 15px;
+}
+header h1{color:#bda5ff;font-size:32px}
+header p{color:#ddd}
+.container{max-width:650px;margin:auto;padding:15px}
+.card{
+ background:#ffffff12;
+ border:1px solid #ffffff25;
+ border-radius:18px;
+ padding:20px;
+ margin-bottom:18px;
+}
+h2{color:#d2bdff}
+button{
+ border:0;
+ border-radius:10px;
+ padding:13px;
+ background:#8057e8;
+ color:white;
+ font-size:15px;
+ cursor:pointer;
+}
+button:hover{background:#6840c5}
+input,textarea{
+ width:100%;
+ padding:13px;
+ margin:10px 0;
+ border:1px solid #ffffff30;
+ border-radius:10px;
+ background:#ffffff15;
+ color:white;
+ font-size:15px;
+}
+textarea{height:100px;resize:vertical}
+#messages{
+ height:230px;
+ overflow-y:auto;
+ background:#080e20;
+ padding:12px;
+ border-radius:12px;
+ margin:12px 0;
+}
+.msg{padding:10px;margin:8px 0;border-radius:10px}
+.user{background:#6343a8;text-align:right}
+.ai{background:#253452}
+footer{text-align:center;padding:20px;color:#aaa}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>💜 Ashvinweb</h1>
+<p>Your Friendly Space – You Are Never Alone</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>❤️ Welcome to Your Safe Space</h2>
+<p>Your feelings matter. Share your thoughts without fear of judgement.</p>
+</div>
+
+<div class="card">
+<h2>🤖 Talk With Friendly AI</h2>
+<div id="messages">
+<div class="msg ai">Hello! 👋 Welcome to Ashvinweb. How are you feeling today?</div>
+</div>
+<textarea id="userInput" placeholder="Write what's on your mind..."></textarea>
+<button onclick="sendMessage()">Send Message ➤</button>
+</div>
+
+<div class="card">
+<h2>💡 Need Some Advice?</h2>
+<p>Choose what you need today.</p>
+<button onclick="advice('sad')">😔 Feeling Sad</button>
+<button onclick="advice('stress')">😟 Feeling Stressed</button>
+<button onclick="advice('happy')">😊 Feeling Happy</button>
+<p id="adviceText"></p>
+</div>
+
+<div class="card">
+<h2>🌟 Daily Motivation</h2>
+<p id="quote">Believe in yourself. Every new day is a new opportunity! ✨</p>
+<button onclick="newQuote()">New Motivation</button>
+</div>
+
+<div class="card">
+<h2>💌 Share Your Feelings</h2>
+<textarea id="feelings" placeholder="Write your heart out..."></textarea>
+<button onclick="saveFeelings()">Save on This Device</button>
+<p id="saved"></p>
+</div>
+
+<footer>
+<p>Made with 💜 by Ashvin</p>
+<p>You matter. Your story matters.</p>
+</footer>
+
+</div>
+
+<script>
+function sendMessage(){
+ let input=document.getElementById("userInput");
+ let msg=input.value.trim();
+ if(!msg)return;
+
+ let box=document.getElementById("messages");
+ box.innerHTML+='<div class="msg user">'+escapeHTML(msg)+'</div>';
+
+ let reply="Thank you for sharing. Your feelings are important. Take a moment, breathe, and remember that you don't have to figure everything out at once. 💜";
+
+ box.innerHTML+='<div class="msg ai">'+reply+'</div>';
+ input.value="";
+ box.scrollTop=box.scrollHeight;
+}
+
+function escapeHTML(s){
+ return s.replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;',
+ '"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+function advice(type){
+ let answers={
+ sad:"It's okay to have difficult days. Talk to someone you trust and give yourself time. ❤️",
+ stress:"Take a short break, breathe slowly and focus on one small task at a time. 🌿",
+ happy:"That's wonderful! Celebrate your little victories and share your happiness. 😊"
+ };
+ document.getElementById("adviceText").textContent=answers[type];
+}
+
+let quotes=[
+"Believe in yourself. Your journey is special. ✨",
+"Small steps lead to big achievements. 🌟",
+"Never stop learning and growing. 💜",
+"Your future is full of possibilities. 🚀"
+];
+
+function newQuote(){
+ document.getElementById("quote").textContent=
+ quotes[Math.floor(Math.random()*quotes.length)];
+}
+
+function saveFeelings(){
+ let text=document.getElementById("feelings").value.trim();
+ if(!text)return;
+ try{
+ localStorage.setItem("ashvinFeelings",text);
+ document.getElementById("saved").textContent="Saved on this device! 💜";
+ }catch(e){
+ document.getElementById("saved").textContent="Could not save on this device.";
+ }
+}
+</script>
+
+</body>
+</html>
+
